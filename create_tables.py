@@ -1,5 +1,17 @@
 import sqlalchemy as sq
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import declarative_base, relationship, sessionmaker
+
+login = 'YOUR-LOGIN'
+password = 'YOUR-PASSWORD'
+host = 'YOUR-HOST'
+port = 'YOUR-PORT'
+db_name = 'YOUR_DATA_BASE_NAME'
+
+DSN = f'postgresql://{login}:{password}@{host}:{port}/{db_name}'
+engine = sq.create_engine(DSN)
+Base = declarative_base()
+Session = sessionmaker(bind=engine)
+session = Session()
 
 
 class Publisher(Base):
@@ -55,3 +67,11 @@ class Sale(Base):
     id_stock = sq.Column(sq.Integer, sq.ForeignKey('stock.id'), nullable=False)
 
     stock = relationship('Stock', backref='sales')
+
+
+
+def create_tables(engine):
+    Base.metadata.create_all(engine) 
+
+def delete_tables(engine):
+    Base.metadata.drop_all(engine)
