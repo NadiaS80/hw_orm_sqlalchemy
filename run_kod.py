@@ -4,6 +4,14 @@ from find_info_by_publisher import find_info
 from add_info_in_tables import insert_in_tables
 
 if __name__ == '__main__':
+    """
+    Entry point for running the entire SQLAlchemy project.
+
+    - Drops existing tables
+    - Creates new tables
+    - Loads initial test data from JSON
+    - Executes a sample query to display sales information by publisher
+    """
     # delete_tables(engine)
     create_tables(engine)
     insert_in_tables()

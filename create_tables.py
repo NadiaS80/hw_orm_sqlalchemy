@@ -15,6 +15,7 @@ session = Session()
 
 
 class Publisher(Base):
+    """Database model representing a book publisher."""
 
     __tablename__ = 'publisher'
 
@@ -23,6 +24,7 @@ class Publisher(Base):
 
  
 class Book(Base):
+    """Database model representing a book with a title and a publisher relationship."""
 
     __tablename__ = 'book'
 
@@ -34,6 +36,7 @@ class Book(Base):
 
 
 class Shop(Base):
+    """Database model representing a shop that sells books."""
 
     __tablename__ = 'shop'
 
@@ -43,6 +46,7 @@ class Shop(Base):
 
 
 class Stock(Base):
+    """Database model representing the stock of books available in each shop."""
 
     __tablename__ = 'stock'
 
@@ -57,6 +61,7 @@ class Stock(Base):
 
 
 class Sale(Base):
+    """Database model representing a book sale, including price, date, and quantity."""
 
     __tablename__ = 'sale'
 
@@ -71,7 +76,9 @@ class Sale(Base):
 
 
 def create_tables(engine):
+    """Create all database tables defined in SQLAlchemy models using the given engine."""
     Base.metadata.create_all(engine) 
 
 def delete_tables(engine):
+    """Drop all database tables defined in SQLAlchemy models using the given engine."""
     Base.metadata.drop_all(engine)

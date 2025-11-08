@@ -3,6 +3,16 @@ from create_tables import session, Publisher, Book, Shop, Stock, Sale
 
 
 def insert_in_tables():
+    """
+    Load initial test data from a JSON file and insert it into the database.
+
+    The JSON file must contain objects with keys:
+        - 'model': model name ('publisher', 'book', 'shop', 'stock', or 'sale')
+        - 'pk': primary key value (int)
+        - 'fields': dictionary of model fields and their values
+
+    Commits all inserted records to the database after processing.
+    """
     with open('tests_data.json', 'r', encoding='utf-8') as f:
         data = json.load(f)
     
